@@ -1,0 +1,10 @@
+POST received. Email: marce7o77@gmail.com
+User found. ID: 2
+POST received. Email: marce7o77@gmail.com
+User found. ID: 2
+POST received. Email: marce7o77@gmail.com
+User found. ID: 2
+POST received. Email: marce7o@gmail.com
+User found. ID: 26
+Attempting to send email to marce7o@gmail.com
+Email sent successfully.

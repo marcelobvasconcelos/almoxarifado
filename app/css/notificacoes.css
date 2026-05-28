@@ -1,0 +1,114 @@
+/* Filtros Modernos */
+.notification-filter-controls {
+    background: linear-gradient(135deg, #28a745 0%, #007bff 100%);   
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.2);
+}
+.filter-header .filter-title {
+    color: white;
+    font-weight: 600;
+    margin: 0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+.filter-buttons-container {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.filter-btn {
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    font-weight: 500;
+}
+.filter-btn:hover {
+    background: rgba(255,255,255,0.25);
+    border-color: rgba(255,255,255,0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.filter-btn.active {
+    background: rgba(255,255,255,0.9);
+    color: #667eea;
+    border-color: white;
+    box-shadow: 0 4px 16px rgba(255,255,255,0.3);
+}
+.filter-count {
+    background: rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 8px;
+    font-size: 0.85em;
+    font-weight: 600;
+    min-width: 24px;
+    text-align: center;
+}
+.filter-btn.active .filter-count {
+    background: #667eea;
+    color: white;
+}
+
+/* Cards de Notificação */
+.notification-item.card { 
+    margin-bottom: 0.8rem !important;
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+.notification-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+.item-detail-card.card { 
+    margin-bottom: 0.5rem !important;
+    border-radius: 8px;
+    border: none;
+}
+.notif-nao-pendente {
+     background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+     border-left: 4px solid #6c757d;
+ }
+.notif-pendente { 
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%) !important;
+    border-left: 4px solid #ffc107;
+    box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+}
+.item-nao-pendente { 
+    opacity: 0.7;
+    background: linear-gradient(135deg, #f4f4f4 0%, #e8e8e8 100%) !important;
+}
+.item-pendente { 
+    background: linear-gradient(135deg, #fffde7 0%, #fff9c4 100%) !important;
+    border-left: 3px solid #ffc107;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.2);
+}
+.notification-summary { 
+    padding: 1rem !important;
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+}
+.card-body { 
+    padding: 1rem !important;
+}
+.item-detail-card .card-body ul { 
+    margin-bottom: 0.5rem;
+}
+
+/* Badges Modernos */
+.badge {
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75em;
+    letter-spacing: 0.5px;
+}

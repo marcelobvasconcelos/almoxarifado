@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Patrimônio</title>
+        <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" id="tema-css" href="css/tema_padrao.css">
+    <link rel="stylesheet" href="css/temas.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .logo-title-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-logo {
+            max-height: 60px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        .main-header {
+            background: radial-gradient(ellipse at center, var(--cor-primaria, #24375c) 1%, var(--cor-primaria-escura, #1B2D4F) 100%);
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--cor-secundaria, #3498db);
+            position: relative;
+        }
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-secundaria, #3498db) 0px,
+                var(--cor-secundaria, #3498db) 20px,
+                var(--cor-destaque, #5dade2) 20px,
+                var(--cor-destaque, #5dade2) 40px
+            );
+            animation: inventario-stripe 2s linear infinite;
+        }
+        @keyframes inventario-stripe {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(40px); }
+        }
+        body.almoxarifado .main-header {
+            background: linear-gradient(135deg, var(--cor-primaria, #8e44ad) 0%, var(--cor-secundaria, #9b59b6) 100%);
+            border-bottom: 3px solid var(--cor-destaque, #e67e22);
+        }
+        body.almoxarifado .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-destaque, #e67e22) 0px,
+                var(--cor-destaque, #e67e22) 20px,
+                var(--cor-acento, #f39c12) 20px,
+                var(--cor-acento, #f39c12) 40px
+            );
+            animation: almoxarifado-stripe 2s linear infinite;
+        }
+        @keyframes almoxarifado-stripe {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(40px); }
+        }
+
+        .main-header h1 {
+            color: #ecf0f1;
+            font-size: 2.4rem;
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        body.almoxarifado .main-header h1::after {
+            content: ' - ALMOXARIFADO';
+            color: var(--cor-acento, #f39c12);
+            font-size: 0.8em;
+            font-weight: 700;
+            background: var(--cor-destaque-transparente, rgba(230, 126, 34, 0.2));
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-left: 15px;
+            border: 1px solid var(--cor-destaque, #e67e22);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .main-header nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 12px 20px;
+            margin: 0 5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .main-header nav a:hover {
+            background-color: var(--cor-secundaria-transparente, rgba(52, 152, 219, 0.2));
+            color: var(--cor-secundaria, #3498db);
+            transform: translateY(-2px);
+        }
+        .main-header nav a.active {
+            background-color: var(--cor-secundaria, #3498db);
+            color: white;
+            box-shadow: 0 2px 8px var(--cor-secundaria-sombra, rgba(52, 152, 219, 0.3));
+        }
+        body.almoxarifado .main-header nav a:hover {
+            background-color: var(--cor-destaque-transparente, rgba(230, 126, 34, 0.2));
+            color: var(--cor-acento, #f39c12);
+        }
+        body.almoxarifado .main-header nav a.active {
+            background-color: var(--cor-destaque, #e67e22);
+            color: white;
+            box-shadow: 0 2px 8px var(--cor-destaque-sombra, rgba(230, 126, 34, 0.3));
+        }
+        .user-menu-button {
+            background: var(--cor-secundaria-light, rgba(52, 152, 219, 0.1));
+            border: 2px solid var(--cor-secundaria, #3498db);
+            color: #ecf0f1;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .user-menu-button:hover {
+            background: var(--cor-secundaria, #3498db);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--cor-secundaria-sombra, rgba(52, 152, 219, 0.3));
+        }
+        body.almoxarifado .user-menu-button {
+            background: var(--cor-destaque-transparente-light, rgba(230, 126, 34, 0.1));
+            border: 2px solid var(--cor-destaque, #e67e22);
+        }
+        body.almoxarifado .user-menu-button:hover {
+            background: var(--cor-destaque, #e67e22);
+            box-shadow: 0 4px 12px var(--cor-destaque-sombra, rgba(230, 126, 34, 0.3));
+        }
+        .notification-bell {
+            background: var(--cor-perigo-light, rgba(231, 76, 60, 0.1));
+            border: 2px solid var(--cor-perigo, #e74c3c);
+            color: var(--cor-perigo, #e74c3c);
+            padding: 12px;
+            border-radius: 50%;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .notification-bell:hover {
+            background: var(--cor-perigo, #e74c3c);
+            color: white;
+            transform: scale(1.1);
+        }
+        .notification-badge {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .icone-tema {
+            color: var(--cor-icones, var(--cor-primaria));
+        }
+        .action-icon.delete-icon {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+    <header class="main-header">
+        <div class="logo-title-wrapper">
+            <img src="/logo_ufrpe-uast.png" alt="Logo UFRPE/UAST" class="header-logo">
+            <h1>Controle de Patrimônio</h1>
+        </div>
+        <nav>
+            <a href="/dashboard.php" >Dashboard</a>
+            <a href="/itens.php" class="active">Itens</a>
+            <a href="/locais.php" >Locais</a>
+            <a href="/movimentacoes.php" >Movimentações</a>
+                            <a href="/usuarios.php" >Usuários</a>
+                <a href="/patrimonio_add.php" >Patrimônio</a>
+                <a href="/notificacoes_admin.php" >Gerenciar Notificações</a>
+                                        <a href="/almoxarifado/" >Almoxarifado</a>
+                                        <a href="/dev_docs.php" >Ferramentas Dev</a>
+                    </nav>
+        <div class="user-menu">
+            <a href="/notificacoes_usuario.php" class="notification-bell">
+                <i class="fas fa-bell"></i>
+                            </a>
+            <div class="user-menu-dropdown">
+                <button class="user-menu-button">Bem-vindo, Desenvolvedor <i class="fas fa-caret-down"></i></button>
+                <div class="user-menu-content">
+                    <a href="/usuario_perfil.php">Editar Perfil</a>
+                    <a href="/notificacoes_usuario.php">Minhas Notificações </a>
+                                            <a href="/configuracoes_pdf.php">Configurações PDF</a>
+                                        <!-- Link para selecionar tema -->
+                    <a href="#" id="seletor-tema">Selecionar Tema</a>
+                    <a href="/docs.php">Ajuda</a>
+                    <a href="/logout.php">Sair</a>
+                                    </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Modal para seleção de tema -->
+    <div id="modal-tema" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Selecionar Tema</h2>
+            <div class="temas-container">
+                <div class="tema-opcao" data-tema="padrao">
+                    <div class="tema-preview padrao"></div>
+                    <span>Padrão</span>
+                </div>
+                <div class="tema-opcao" data-tema="azul">
+                    <div class="tema-preview azul"></div>
+                    <span>Azul</span>
+                </div>
+                <div class="tema-opcao" data-tema="verde">
+                    <div class="tema-preview verde"></div>
+                    <span>Verde</span>
+                </div>
+                <div class="tema-opcao" data-tema="roxo">
+                    <div class="tema-preview roxo"></div>
+                    <span>Roxo</span>
+                </div>
+                <div class="tema-opcao" data-tema="altocontraste">
+                    <div class="tema-preview altocontraste"></div>
+                    <span>Alto Contraste</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <main>
+    
+    <!-- Inclui o JavaScript para os temas -->
+    <script src="js/temas.js"></script>
+<h2>Itens do Inventário</h2>
+
+
+
+<div class="controls-container">
+    <div class="main-actions">
+                    <a href="item_add.php" class="btn-custom">Adicionar Novo Item</a>
+                            <a href="itens_excluidos.php" class="btn-custom btn-icon" title="Ver Itens Excluídos">
+                <i class="fas fa-trash-alt"></i>
+            </a>
+            </div>
+
+            <div class="bulk-actions" id="bulkActions" style="display: none;">
+            <button id="movimentarBtn" class="btn-custom"><i class="fas fa-exchange-alt"></i> Movimentar Selecionados</button>
+            <button id="excluirBtn" class="btn-custom btn-danger"><i class="fas fa-trash"></i> Excluir Selecionados</button>
+        </div>
+    
+        <div class="search-form">
+        <form action="" method="GET">
+            <div class="search-input">
+                <input type="text" name="search_query" placeholder="Pesquisar em qualquer campo..." value="Ite">
+                <input type="hidden" name="search_by" value="todos">
+                <input type="hidden" name="per_page" value="25">
+            </div>
+        </form>
+    </div>
+        
+    <div class="pagination-controls">
+        <div class="items-per-page">
+            <label for="perPageSelect">Itens por página:</label>
+            <select id="perPageSelect" onchange="changeItemsPerPage(this.value)">
+                                    <option value="10" >
+                        10                    </option>
+                                    <option value="25" selected>
+                        25                    </option>
+                                    <option value="50" >
+                        50                    </option>
+                                    <option value="100" >
+                        100                    </option>
+                                    <option value="200" >
+                        200                    </option>
+                            </select>
+        </div>
+        <div class="pagination-info">
+            Mostrando 1-1 de 1 itens        </div>
+    </div>
+</div>
+
+<div class="pdf-form-container card mt-4" id="relatorioSection" style="display: none;">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="card-title mb-0">Gerar Relatório</h5>
+            <button type="button" class="btn btn-sm btn-secondary" id="ocultarRelatorioBtn">
+                <i class="fas fa-eye-slash"></i> Ocultar
+            </button>
+        </div>
+        <form action="gerar_pdf_itens.php" method="post" target="_blank">
+            <div class="form-group">
+                <label for="cabecalho_pdf">Cabeçalho do Relatório (opcional):</label>
+                <textarea name="cabecalho_pdf" id="cabecalho_pdf" class="form-control" rows="3"></textarea>
+            </div>
+            
+            <!-- Campos ocultos para passar os filtros de pesquisa -->
+            <input type="hidden" name="search_by" value="todos">
+            <input type="hidden" name="search_query" value="Ite">
+            
+            <button type="submit" class="btn btn-primary mt-2">Gerar PDF</button>
+        </form>
+    </div>
+</div>
+
+<div class="csv-actions" style="justify-content: flex-end;">
+    <button type="button" class="btn btn-primary btn-icon" id="mostrarRelatorioBtn" title="Gerar Relatório">
+        <i class="fas fa-file-pdf"></i>
+    </button>
+    
+    <!-- Formulário para exportar CSV -->
+    <form action="exportar_itens_csv.php" method="post" target="_blank" class="d-inline">
+        <!-- Campos ocultos para passar os filtros de pesquisa -->
+        <input type="hidden" name="search_by" value="todos">
+        <input type="hidden" name="search_query" value="Ite">
+        
+        <button type="submit" class="btn btn-success btn-icon" title="Exportar para CSV">
+            <i class="fas fa-file-export"></i>
+        </button>
+    </form>
+    
+    <!-- Botão para importar itens -->
+    <a href="importar_novos_itens_csv.php" class="btn btn-warning btn-icon" title="Importar Itens via CSV">
+        <i class="fas fa-download"></i>
+    </a>
+</div>
+
+<table class="table-striped table-hover">
+    <thead>
+        <tr>
+                            <th><input type="checkbox" id="selectAll"></th>
+                        <th data-column="id">ID <span class="sort-arrow"></span></th>
+            <th data-column="nome">Nome <span class="sort-arrow"></span></th>
+            <th data-column="patrimonio_novo">Patrimônio <span class="sort-arrow"></span></th>
+            <th data-column="patrimonio_secundario">Patri_Sec <span class="sort-arrow"></span></th>
+            <th data-column="local">Local <span class="sort-arrow"></span></th>
+            <th data-column="responsavel">Responsável <span class="sort-arrow"></span></th>
+            <th data-column="estado">Estado <span class="sort-arrow"></span></th>
+            <th>Status Confirmação</th>
+                            <th>Ações</th>
+                    </tr>
+    </thead>
+    <tbody>
+                                <tr>
+                                    <td><input type="checkbox" class="item-checkbox" data-item-id="2" data-item-name="Item Auto 195710" data-item-patrimonio="AUTO-20250929195710"></td>
+                                <td>2</td>
+                <td><a href="item_details.php?id=2">Item Auto 195710</a></td>
+                <td>AUTO-20250929195710</td>
+                <td>LEG-20250929195710</td>
+                <td><a href="local_itens.php?id=1">Local Teste 01(LT)</a></td>
+                <td>Desenvolvedor</td>
+                <td class="editable-estado" data-item-id="2" data-estado-atual="Em uso">
+                                            <!-- 
+                            Elementos para a edição inline do estado:
+                            - estado-value: Span que mostra o valor atual do estado
+                            - estado-select: Select para escolher o novo valor do estado
+                            - edit-icon: Ícone de edição (lápis) que aparece ao passar o mouse
+                        -->
+                        <span class="estado-value">Em uso</span>
+                        <select class="estado-select" style="display: none;">
+                            <option value="Em uso" selected>Em uso</option>
+                            <option value="Ocioso" >Ocioso</option>
+                            <option value="Recuperável" >Recuperável</option>
+                            <option value="Inservível" >Inservível</option>
+                        </select>
+                        <span class="edit-icon" style="display: none;">✏️</span>
+                                    </td>
+                <td>
+                                        <span class="badge badge-success">Confirmado</span>
+                </td>
+                <td>
+                                            <a href="item_edit.php?id=2" title="Editar" class="action-icon edit-icon"><i class="fas fa-edit"></i></a>
+                                                    <a href="item_delete.php?id=2" title="Excluir" class="action-icon delete-icon" onclick="return confirm('Tem certeza que deseja excluir este item?');"><i class="fas fa-trash"></i></a>
+                                            </td>
+                            </tr>
+                        </tbody>
+</table>
+
+<div class="pagination-container">
+    </div>
+
+<!-- Modal de Movimentação -->
+<div id="movimentarModal" class="modal">
+    <div class="modal-content">
+        <span class="close-button">&times;</span>
+        <h3>Movimentar Itens</h3>
+        <p>Você está movimentando os seguintes itens:</p>
+        <ul id="itemsToMoveList"></ul>
+        <hr>
+        <form id="movimentarForm">
+            <div class="form-group autocomplete-container">
+                <label for="searchLocal">Para onde o equipamento vai? (Novo Local)</label>
+                <input type="text" id="searchLocal" name="search_local" class="form-control" placeholder="Digite para pesquisar..." required>
+                <input type="hidden" id="novoLocalId" name="novo_local_id">
+                <div id="localSuggestions" class="suggestions-list"></div>
+            </div>
+            <div class="form-group autocomplete-container">
+                <label for="searchResponsavel">Para Quem? (Novo Responsável)</label>
+                <input type="text" id="searchResponsavel" name="search_responsavel" class="form-control" placeholder="Digite para pesquisar..." required>
+                <input type="hidden" id="novoResponsavelId" name="novo_responsavel_id">
+                <div id="responsavelSuggestions" class="suggestions-list"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Confirmar Movimentação</button>
+        </form>
+    </div>
+</div>
+
+<script>
+// Função para alterar itens por página
+function changeItemsPerPage(perPage) {
+    const url = new URL(window.location);
+    url.searchParams.set('per_page', perPage);
+    url.searchParams.set('pagina', '1'); // Voltar para primeira página
+    window.location.href = url.toString();
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // --- Lógica de Movimentação com Autocomplete ---
+    const movimentarBtn = document.getElementById('movimentarBtn');
+    const modal = document.getElementById('movimentarModal');
+    const closeBtn = modal.querySelector('.close-button');
+    const itemsToMoveList = document.getElementById('itemsToMoveList');
+    const movimentarForm = document.getElementById('movimentarForm');
+
+    const searchLocalInput = document.getElementById('searchLocal');
+    const novoLocalIdInput = document.getElementById('novoLocalId');
+    const localSuggestions = document.getElementById('localSuggestions');
+
+    const searchResponsavelInput = document.getElementById('searchResponsavel');
+    const novoResponsavelIdInput = document.getElementById('novoResponsavelId');
+    const responsavelSuggestions = document.getElementById('responsavelSuggestions');
+
+    // Função genérica para busca com autocomplete
+    function setupAutocomplete(inputEl, suggestionsEl, hiddenIdEl, searchUrl) {
+        inputEl.addEventListener('input', function() {
+            const searchTerm = this.value;
+            suggestionsEl.innerHTML = '';
+            hiddenIdEl.value = ''; // Limpa o ID ao digitar
+
+            if (searchTerm.length < 3) {
+                suggestionsEl.style.display = 'none';
+                return;
+            }
+
+            fetch(`${searchUrl}?term=${searchTerm}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        console.error(data.error);
+                        return;
+                    }
+                    if (data.length > 0) {
+                        data.forEach(item => {
+                            const div = document.createElement('div');
+                            div.textContent = item.nome;
+                            div.dataset.id = item.id;
+                            div.addEventListener('click', function() {
+                                inputEl.value = this.textContent;
+                                hiddenIdEl.value = this.dataset.id;
+                                suggestionsEl.innerHTML = '';
+                                suggestionsEl.style.display = 'none';
+                            });
+                            suggestionsEl.appendChild(div);
+                        });
+                        suggestionsEl.style.display = 'block';
+                    } else {
+                        suggestionsEl.style.display = 'none';
+                    }
+                })
+                .catch(error => console.error('Erro no autocomplete:', error));
+        });
+         // Esconder sugestões se clicar fora
+        document.addEventListener('click', function(e) {
+            if (e.target !== inputEl) {
+                suggestionsEl.style.display = 'none';
+            }
+        });
+    }
+
+    setupAutocomplete(searchLocalInput, localSuggestions, novoLocalIdInput, 'api/search_locais.php');
+    setupAutocomplete(searchResponsavelInput, responsavelSuggestions, novoResponsavelIdInput, 'api/search_usuarios.php');
+
+
+    // --- Lógica de Abrir/Fechar a Modal (semelhante ao anterior) ---
+    movimentarBtn.addEventListener('click', function() {
+        // ... (código para popular a lista de itens a movimentar) ...
+        itemsToMoveList.innerHTML = '';
+        const selectedItems = Array.from(document.querySelectorAll('.item-checkbox')).filter(cb => cb.checked);
+        
+        if(selectedItems.length === 0) {
+            alert('Por favor, selecione pelo menos um item para movimentar.');
+            return;
+        }
+
+        selectedItems.forEach(item => {
+            const li = document.createElement('li');
+            const itemName = item.getAttribute('data-item-name');
+            const itemPatrimonio = item.getAttribute('data-item-patrimonio');
+            li.textContent = `${itemName} (Patrimônio: ${itemPatrimonio})`;
+            itemsToMoveList.appendChild(li);
+        });
+
+        modal.style.display = 'flex';
+    });
+
+    const closeModal = () => {
+        modal.style.display = 'none';
+        movimentarForm.reset();
+        localSuggestions.innerHTML = '';
+        responsavelSuggestions.innerHTML = '';
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    window.addEventListener('click', (event) => {
+        if (event.target == modal) {
+            closeModal();
+        }
+    });
+
+    // --- Lógica de Submissão do Formulário ---
+    movimentarForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const selectedItemIds = Array.from(document.querySelectorAll('.item-checkbox')).filter(cb => cb.checked).map(cb => cb.getAttribute('data-item-id'));
+
+        if (selectedItemIds.length === 0) {
+            alert('Nenhum item selecionado.');
+            return;
+        }
+        if (!novoLocalIdInput.value || !novoResponsavelIdInput.value) {
+            alert('Por favor, selecione um novo local e um novo responsável a partir das sugestões.');
+            return;
+        }
+
+        const data = {
+            item_ids: selectedItemIds,
+            novo_local_id: novoLocalIdInput.value,
+            novo_responsavel_id: novoResponsavelIdInput.value
+        };
+
+        fetch('api/movimentar_itens.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(result => {
+            alert(result.message);
+            if (result.success) {
+                closeModal();
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            alert('Ocorreu um erro ao tentar movimentar os itens.');
+        });
+    });
+    
+    // --- Lógica de Seleção e Botão de Movimentar/Excluir (existente) ---
+    const selectAllCheckbox = document.getElementById('selectAll');
+    const itemCheckboxes = document.querySelectorAll('.item-checkbox');
+    const excluirBtn = document.getElementById('excluirBtn');
+    const bulkActions = document.getElementById('bulkActions');
+
+    function toggleActionButtons() {
+        const anyChecked = Array.from(itemCheckboxes).some(cb => cb.checked);
+        movimentarBtn.style.display = 'inline-block';
+        excluirBtn.style.display = 'inline-block';
+        bulkActions.style.display = anyChecked ? 'flex' : 'none';
+    }
+
+    if (selectAllCheckbox) {
+        selectAllCheckbox.addEventListener('change', function() {
+            itemCheckboxes.forEach(cb => cb.checked = this.checked);
+            toggleActionButtons();
+        });
+    }
+
+    itemCheckboxes.forEach(cb => {
+        cb.addEventListener('change', toggleActionButtons);
+    });
+
+    // --- Lógica de Exclusão em Massa ---
+    excluirBtn.addEventListener('click', function() {
+        const selectedItems = Array.from(document.querySelectorAll('.item-checkbox')).filter(cb => cb.checked);
+        
+        if(selectedItems.length === 0) {
+            alert('Por favor, selecione pelo menos um item para excluir.');
+            return;
+        }
+
+        // Confirmar a exclusão
+        if(!confirm(`Tem certeza que deseja excluir ${selectedItems.length} item(s)? Esta ação não pode ser desfeita.`)) {
+            return;
+        }
+
+        // Obter os IDs dos itens selecionados
+        const selectedItemIds = selectedItems.map(item => item.getAttribute('data-item-id'));
+
+        // Enviar solicitação para excluir os itens
+        fetch('excluir_itens_em_massa.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ item_ids: selectedItemIds })
+        })
+        .then(response => response.json())
+        .then(result => {
+            alert(result.message);
+            if (result.success) {
+                // Recarregar a página para atualizar a lista
+                location.reload();
+            }
+        })
+        .catch(error => {
+            console.error('Erro:', error);
+            alert('Ocorreu um erro ao tentar excluir os itens.');
+        });
+    });
+    
+    // --- Lógica para mostrar/ocultar seção de relatório ---
+    const mostrarRelatorioBtn = document.getElementById('mostrarRelatorioBtn');
+    const ocultarRelatorioBtn = document.getElementById('ocultarRelatorioBtn');
+    const relatorioSection = document.getElementById('relatorioSection');
+    
+    if (mostrarRelatorioBtn && ocultarRelatorioBtn && relatorioSection) {
+        mostrarRelatorioBtn.addEventListener('click', function() {
+            relatorioSection.style.display = 'block';
+            this.style.display = 'none';
+        });
+        
+        ocultarRelatorioBtn.addEventListener('click', function() {
+            relatorioSection.style.display = 'none';
+            mostrarRelatorioBtn.style.display = 'inline-block';
+        });
+    }
+    
+    // --- Lógica para adicionar itens selecionados ao formulário de PDF ---
+    const pdfForm = document.querySelector('form[action="gerar_pdf_itens.php"]');
+    if (pdfForm) {
+        pdfForm.addEventListener('submit', function(e) {
+            // Remover campos hidden de itens selecionados anteriores, se existirem
+            const existingItemInputs = pdfForm.querySelectorAll('input[name="selected_item_ids[]"]');
+            existingItemInputs.forEach(input => input.remove());
+            
+            // Obter itens selecionados
+            const selectedItems = Array.from(document.querySelectorAll('.item-checkbox')).filter(cb => cb.checked);
+            
+            // Se houver itens selecionados, adicionar como campos hidden
+            if (selectedItems.length > 0) {
+                selectedItems.forEach(item => {
+                    const itemId = item.getAttribute('data-item-id');
+                    const hiddenInput = document.createElement('input');
+                    hiddenInput.type = 'hidden';
+                    hiddenInput.name = 'selected_item_ids[]';
+                    hiddenInput.value = itemId;
+                    pdfForm.appendChild(hiddenInput);
+                });
+            }
+        });
+    }
+    
+    // --- Lógica da pesquisa automática ---
+    const searchInput = document.querySelector('input[name="search_query"]');
+    if (searchInput) {
+        let timeout = null;
+        
+        searchInput.addEventListener('input', function() {
+            clearTimeout(timeout);
+            const searchTerm = this.value;
+            
+            // Aguarda 300ms após o usuário parar de digitar antes de enviar a requisição
+            timeout = setTimeout(function() {
+                if (searchTerm.length >= 3) {
+                    // Submete o formulário automaticamente
+                    searchInput.form.submit();
+                } else if (searchTerm.length === 0) {
+                    // Se o campo estiver vazio, submete o formulário para limpar a pesquisa
+                    searchInput.form.submit();
+                }
+            }, 300);
+        });
+    }
+    
+    // --- Lógica de ordenação de colunas ---
+    const sortableHeaders = document.querySelectorAll('th[data-column]');
+    let currentSortColumn = null;
+    let currentSortDirection = 'asc';
+    
+    // Função para obter o valor da célula
+    function getCellValue(tr, idx) {
+        const cell = tr.children[idx];
+        // Se for um link, retorna o texto do link
+        const link = cell.querySelector('a');
+        if (link) {
+            return link.textContent || link.innerText || '';
+        }
+        // Se for um elemento com classe badge, retorna o texto do badge
+        const badge = cell.querySelector('.badge');
+        if (badge) {
+            return badge.textContent || badge.innerText || '';
+        }
+        // Caso contrário, retorna o conteúdo da célula
+        return cell.textContent || cell.innerText || '';
+    }
+    
+    // Função de comparação
+    function comparer(idx, asc) {
+        return function(a, b) {
+            const v1 = getCellValue(asc ? a : b, idx);
+            const v2 = getCellValue(asc ? b : a, idx);
+            
+            // Verificar se são números
+            const num1 = parseFloat(v1);
+            const num2 = parseFloat(v2);
+            
+            // Se ambos forem números válidos, comparar como números
+            if (!isNaN(num1) && !isNaN(num2)) {
+                return num1 - num2;
+            }
+            
+            // Caso contrário, comparar como strings
+            return v1.toString().localeCompare(v2.toString());
+        };
+    }
+    
+    sortableHeaders.forEach(header => {
+        // Adicionar seta padrão para todas as colunas
+        const arrow = header.querySelector('.sort-arrow');
+        if (arrow) {
+            arrow.classList.add('none');
+        }
+        
+        header.style.cursor = 'pointer';
+        header.addEventListener('click', () => {
+            const table = header.closest('table');
+            const tbody = table.querySelector('tbody');
+            const columnIndex = Array.from(header.parentNode.children).indexOf(header);
+            
+            // Remover classes de ordenação de todas as setas
+            document.querySelectorAll('.sort-arrow').forEach(arrow => {
+                arrow.classList.remove('up', 'down');
+                arrow.classList.add('none');
+            });
+            
+            // Determinar a direção da ordenação
+            if (currentSortColumn === columnIndex) {
+                currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+            } else {
+                currentSortDirection = 'asc';
+                currentSortColumn = columnIndex;
+            }
+            
+            // Atualizar a seta da coluna clicada
+            const clickedArrow = header.querySelector('.sort-arrow');
+            if (clickedArrow) {
+                clickedArrow.classList.remove('none');
+                if (currentSortDirection === 'asc') {
+                    clickedArrow.classList.add('up');
+                } else {
+                    clickedArrow.classList.add('down');
+                }
+            }
+            
+            // Ordenar as linhas
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            rows.sort(comparer(columnIndex, currentSortDirection === 'asc'));
+            
+            // Reordenar as linhas no tbody
+            rows.forEach(row => tbody.appendChild(row));
+        });
+    });
+    
+    // --- Lógica de Edição Inline do Estado ---
+    // Esta seção implementa a funcionalidade que permite ao administrador
+    // editar o estado de um item diretamente na tabela, sem precisar
+    // acessar a página de edição do item.
+        // Seleciona todas as células da tabela que contêm o estado do item
+    const editableEstados = document.querySelectorAll('.editable-estado');
+    
+    // Para cada célula, configura os event listeners para a edição inline
+    editableEstados.forEach(cell => {
+        // Elementos dentro da célula
+        const estadoValue = cell.querySelector('.estado-value'); // Span que mostra o valor atual
+        const estadoSelect = cell.querySelector('.estado-select'); // Select para escolher o novo valor
+        const editIcon = cell.querySelector('.edit-icon'); // Ícone de edição (lápis)
+        
+        // Mostrar o ícone de edição ao passar o mouse sobre a célula
+        // Isso fornece uma dica visual de que o campo é editável
+        cell.addEventListener('mouseenter', () => {
+            editIcon.style.display = 'inline';
+        });
+        
+        // Esconder o ícone de edição ao retirar o mouse da célula
+        // Mas apenas se não estiver em modo de edição
+        cell.addEventListener('mouseleave', () => {
+            if (estadoSelect.style.display === 'none') {
+                editIcon.style.display = 'none';
+            }
+        });
+        
+        // Clique no valor do estado para iniciar a edição
+        // Esconde o texto e mostra o select e o ícone de edição
+        estadoValue.addEventListener('click', () => {
+            estadoValue.style.display = 'none';
+            estadoSelect.style.display = 'inline';
+            editIcon.style.display = 'none';
+            estadoSelect.focus(); // Coloca o foco no select para facilitar a seleção
+        });
+        
+        // Clique fora do select para finalizar a edição
+        // Se o usuário clicar em qualquer lugar da página fora da célula de edição,
+        // a edição será finalizada
+        document.addEventListener('click', (event) => {
+            if (!cell.contains(event.target) && estadoSelect.style.display === 'inline') {
+                finishEditing(cell, estadoValue, estadoSelect);
+            }
+        });
+        
+        // Pressionar Enter no select para finalizar a edição
+        // Oferece uma alternativa ao clique fora para confirmar a edição
+        estadoSelect.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                finishEditing(cell, estadoValue, estadoSelect);
+            }
+        });
+    });
+    
+    /**
+     * Função para finalizar a edição do estado do item
+     * 
+     * Esta função coleta o novo valor selecionado, envia uma requisição AJAX
+     * para atualizar o banco de dados e atualiza a interface do usuário com
+     * o novo valor.
+     * 
+     * @param {HTMLElement} cell - A célula da tabela que está sendo editada
+     * @param {HTMLElement} estadoValue - O elemento span que mostra o valor do estado
+     * @param {HTMLElement} estadoSelect - O elemento select para escolher o novo estado
+     */
+    function finishEditing(cell, estadoValue, estadoSelect) {
+        // Obter o ID do item e o novo estado selecionado
+        const itemId = cell.getAttribute('data-item-id');
+        const novoEstado = estadoSelect.value;
+        const estadoAtual = cell.getAttribute('data-estado-atual');
+        // Obter o ícone de edição
+        const editIcon = cell.querySelector('.edit-icon');
+        
+        // Se o valor não mudou, apenas voltar ao modo de visualização
+        // Isso evita requisições desnecessárias ao servidor
+        if (novoEstado === estadoAtual) {
+            estadoValue.style.display = 'inline';
+            estadoSelect.style.display = 'none';
+            editIcon.style.display = 'none';
+            return;
+        }
+        
+        // Enviar requisição AJAX para atualizar o estado
+        // Utiliza fetch API para enviar os dados de forma assíncrona
+        fetch('api/update_estado_item.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            // Codifica os dados para envio no formato application/x-www-form-urlencoded
+            body: `item_id=${encodeURIComponent(itemId)}&novo_estado=${encodeURIComponent(novoEstado)}`
+        })
+        .then(response => response.json()) // Converte a resposta para JSON
+        .then(result => {
+            if (result.success) {
+                // Sucesso: Atualizar a interface com o novo valor
+                estadoValue.textContent = novoEstado;
+                cell.setAttribute('data-estado-atual', novoEstado);
+                alert('Estado atualizado com sucesso!');
+            } else {
+                // Erro: Reverter para o valor anterior e mostrar mensagem de erro
+                estadoSelect.value = estadoAtual;
+                alert('Erro ao atualizar o estado: ' + result.message);
+            }
+            
+            // Voltar ao modo de visualização
+            estadoValue.style.display = 'inline';
+            estadoSelect.style.display = 'none';
+            editIcon.style.display = 'none';
+        })
+        .catch(error => {
+            // Erro de rede ou outro erro inesperado
+            console.error('Erro:', error);
+            // Reverter para o valor anterior
+            estadoSelect.value = estadoAtual;
+            alert('Ocorreu um erro ao tentar atualizar o estado.');
+            
+            // Voltar ao modo de visualização
+            estadoValue.style.display = 'inline';
+            estadoSelect.style.display = 'none';
+            editIcon.style.display = 'none';
+        });
+    }
+    });
+</script>
+
+<style>
+.pagination-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 5px;
+}
+
+.items-per-page {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.items-per-page label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.items-per-page select {
+    padding: 5px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background: white;
+    font-size: 14px;
+}
+
+.pagination-info {
+    color: #6c757d;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.pagination-container {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0;
+}
+
+.pagination {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.pagination-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    text-decoration: none;
+    border: 1px solid #dee2e6;
+    color: #007bff;
+    background: white;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.pagination-btn:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+    text-decoration: none;
+}
+
+.pagination-btn.active {
+    background: #007bff;
+    color: white;
+    border-color: #007bff;
+    font-weight: 600;
+}
+
+.pagination-dots {
+    padding: 8px 4px;
+    color: #6c757d;
+}
+
+@media (max-width: 768px) {
+    .pagination-controls {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .pagination-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
+</style>
+
+    </main>
+    
+    <script>
+    // Função para atualizar o badge do sino de notificações
+    function atualizarBadgeNotificacoes() {
+        fetch(window.location.origin + '/api/get_notificacoes_pendentes.php')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erro na rede ou no servidor.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const badge = document.querySelector('.notification-bell .notification-badge');
+                if (data.count > 0) {
+                    if (badge) {
+                        badge.textContent = data.count;
+                    } else {
+                        const bell = document.querySelector('.notification-bell');
+                        if (bell) {
+                            const span = document.createElement('span');
+                            span.className = 'notification-badge';
+                            span.textContent = data.count;
+                            bell.appendChild(span);
+                        }
+                    }
+                } else {
+                    if (badge) badge.remove();
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao buscar notificações:', error);
+            });
+    }
+
+    // Atualiza a cada 30 segundos
+    setInterval(atualizarBadgeNotificacoes, 30000);
+    // Atualiza ao carregar a página
+    document.addEventListener('DOMContentLoaded', atualizarBadgeNotificacoes);
+
+    // Expõe a função para ser chamada em outras partes do código
+    window.atualizarBadgeNotificacoes = atualizarBadgeNotificacoes;
+    
+    // Padronização de comportamento dos botões btn-custom
+    document.addEventListener('DOMContentLoaded', function() {
+        const customButtons = document.querySelectorAll('.btn-custom');
+        customButtons.forEach(function(button) {
+            // Garante que botões <a> também tenham o comportamento de botão
+            if (button.tagName === 'A') {
+                button.addEventListener('click', function(e) {
+                    // Adiciona efeito visual de clique
+                    this.classList.add('btn-clicked');
+                    setTimeout(() => {
+                        this.classList.remove('btn-clicked');
+                    }, 200);
+                });
+            }
+        });
+    });
+    </script>
+    
+    <!-- Inclui o JavaScript do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        main {
+            flex: 1;
+            padding: 20px;
+        }
+        body:not(.almoxarifado) {
+            background: linear-gradient(to bottom, var(--bg-patrimonio-claro, #e8f0fe) 0%, var(--bg-patrimonio-medio, #c8dafe) 50%, var(--bg-patrimonio-escuro, #a8caff) 100%);
+            min-height: 100vh;
+        }
+        footer {
+            background: radial-gradient(ellipse at center, var(--cor-primaria, #24375c) 1%, var(--cor-primaria-escura, #1B2D4F) 100%);
+            text-align: center;
+            padding: 25px 30px;
+            color: #ecf0f1;
+            border-top: 3px solid var(--cor-secundaria, #3498db);
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+            margin-top: auto;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-secundaria, #3498db) 0px,
+                var(--cor-secundaria, #3498db) 20px,
+                var(--cor-destaque, #5dade2) 20px,
+                var(--cor-destaque, #5dade2) 40px
+            );
+            animation: inventario-stripe 2s linear infinite;
+        }
+        body.almoxarifado footer {
+            background: linear-gradient(135deg, var(--cor-primaria, #8e44ad) 0%, var(--cor-secundaria, #9b59b6) 100%);
+            border-top: 3px solid var(--cor-destaque, #e67e22);
+        }
+        body.almoxarifado footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-destaque, #e67e22) 0px,
+                var(--cor-destaque, #e67e22) 20px,
+                var(--cor-acento, #f39c12) 20px,
+                var(--cor-acento, #f39c12) 40px
+            );
+            animation: almoxarifado-stripe 2s linear infinite;
+        }
+        .footer-content-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            max-height: 80px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+        .footer-logo:hover {
+            transform: scale(1.05);
+        }
+        .footer-info {
+            text-align: left;
+        }
+        .footer-info p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .footer-info p:first-child {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--cor-secundaria, #3498db);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        body.almoxarifado .footer-info p:first-child {
+            color: var(--cor-acento, #f39c12);
+        }
+        body.almoxarifado .footer-info p:first-child::after {
+            content: ' | MÓDULO ALMOXARIFADO';
+            font-size: 0.85rem;
+            color: var(--cor-destaque, #e67e22);
+            background: var(--cor-destaque-transparente, rgba(230, 126, 34, 0.2));
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+            border: 1px solid var(--cor-destaque-transparente-border, rgba(230, 126, 34, 0.3));
+        }
+        .footer-info a {
+            color: var(--cor-secundaria, #3498db);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .footer-info a:hover {
+            color: var(--cor-destaque, #5dade2);
+            text-shadow: 0 1px 4px var(--cor-secundaria-sombra, rgba(52, 152, 219, 0.3));
+        }
+        body.almoxarifado .footer-info a {
+            color: var(--cor-acento, #f39c12);
+        }
+        body.almoxarifado .footer-info a:hover {
+            color: var(--cor-acento-hover, #f1c40f);
+            text-shadow: 0 1px 4px var(--cor-acento-sombra, rgba(243, 156, 18, 0.3));
+        }
+        @media (max-width: 768px) {
+            .footer-content-wrapper {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .footer-info {
+                text-align: center;
+            }
+            .footer-logo {
+                max-height: 60px;
+            }
+        }
+    </style>
+    <footer>
+        <div class="footer-content-wrapper">
+            <img src="/logo-devops.png" alt="Logo Devops" class="footer-logo">
+            <div class="footer-info">
+                <p>&copy; 2025 Controle de Patrimônio - UFRPE/UAST</p>
+                <p>Sistema desenvolvido pela <a href="https://uast.ufrpe.br/sti" target="_blank">Seção de Tecnologia da Informação (STI-UAST)</a></p>
+                <p style="font-size: 0.85rem; color: #95a5a6; margin-top: 8px;">Versão 1.1 | Suporte: adm.ti.uast@ufrpe.br</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

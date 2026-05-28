@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Teste Pesquisa Automática</title>
+</head>
+<body>
+    <h1>Teste de Pesquisa Automática</h1>
+    <p>Digite no campo abaixo (mínimo 3 caracteres):</p>
+    
+    <form method="GET" action="teste_pesquisa.html">
+        <input type="text" name="search_query" placeholder="Digite aqui..." value="">
+        <button type="submit">Buscar</button>
+    </form>
+    
+    <div id="status"></div>
+    
+    <script>
+    var searchInput = document.querySelector('input[name="search_query"]');
+    var statusDiv = document.getElementById('status');
+    
+    statusDiv.innerHTML = 'Campo encontrado: ' + (searchInput ? 'SIM' : 'NÃO');
+    
+    if (searchInput) {
+        var timeout = null;
+        
+        searchInput.addEventListener('input', function() {
+            clearTimeout(timeout);
+            var searchTerm = this.value;
+            var form = this.form;
+            
+            statusDiv.innerHTML = 'Digitando: "' + searchTerm + '" (' + searchTerm.length + ' caracteres)';
+            
+            timeout = setTimeout(function() {
+                if (searchTerm.length >= 3) {
+                    statusDiv.innerHTML = 'Submetendo formulário...';
+                    form.submit();
+                } else if (searchTerm.length === 0) {
+                    statusDiv.innerHTML = 'Campo vazio, limpando...';
+                    form.submit();
+                }
+            }, 500);
+        });
+    }
+    </script>
+</body>
+</html>

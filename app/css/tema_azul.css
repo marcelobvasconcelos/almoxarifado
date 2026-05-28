@@ -1,0 +1,37 @@
+/* tema_azul.css - Tema azul */
+:root {
+    --cor-primaria: #2980b9;
+    --cor-primaria-escura: #1c5a8a;
+    --cor-secundaria: #3498db;
+    --cor-secundaria-escura: #217dbb;
+    --cor-destaque: #f39c12;
+    --cor-perigo: #e74c3c;
+    --cor-fundo: #f4f6f9;
+    --cor-texto: #333;
+    --cor-texto-claro: #fff;
+    --cor-borda: #e0e0e0;
+    --sombra: rgba(0,0,0,0.1);
+    --sombra-forte: rgba(0,0,0,0.15);
+    --cor-icones: #2980b9; /* Ícones na cor primária do tema */
+    
+    /* Variáveis específicas do Almoxarifado - Tema Azul */
+    --cor-destaque-transparente: rgba(52, 152, 219, 0.2);
+    --cor-destaque-transparente-light: rgba(52, 152, 219, 0.1);
+    --cor-destaque-transparente-border: rgba(52, 152, 219, 0.3);
+    --cor-destaque-forte: rgba(52, 152, 219, 0.9);
+    --cor-destaque-sombra: rgba(52, 152, 219, 0.3);
+    --cor-acento: #3498db;
+    --cor-acento-hover: #5dade2;
+    --cor-acento-sombra: rgba(52, 152, 219, 0.3);
+    
+    /* Variáveis para background do Controle de Patrimônio - Tema Azul */
+    --bg-patrimonio-claro: #e3f2fd;
+    --bg-patrimonio-medio: #bbdefb;
+    --bg-patrimonio-escuro: #90caf9;
+    
+    /* Variáveis adicionais para temas */
+    --cor-secundaria-transparente: rgba(52, 152, 219, 0.2);
+    --cor-secundaria-light: rgba(52, 152, 219, 0.1);
+    --cor-secundaria-sombra: rgba(52, 152, 219, 0.3);
+    --cor-perigo-light: rgba(231, 76, 60, 0.1);
+}

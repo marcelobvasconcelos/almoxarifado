@@ -1,0 +1,30 @@
+services:
+  # Servidor Web (Apache + PHP)
+  web_almoxarifado:
+    image: php:8.1-apache
+    container_name: container_almoxarifado_web
+    ports:
+      - "83:80"
+    volumes:
+      - ./app:/var/www/html
+    depends_on:
+      - db_almoxarifado
+    restart: always
+
+  # Banco de Dados (MySQL)
+  db_almoxarifado:
+    image: mysql:8.0
+    container_name: container_almoxarifado_db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_segura
+      MYSQL_DATABASE: almoxarifado_db
+      MYSQL_USER: user_almoxarifado
+      MYSQL_PASSWORD: password_seguro
+    volumes:
+      - db_data:/var/var/mysql
+    restart: always
+
+volumes:
+  db_data:

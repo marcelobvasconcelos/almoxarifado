@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fluxogramas - Módulo Almoxarifado</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px; }
+    header { margin-bottom: 16px; }
+    h1 { font-size: 1.6rem; }
+    .diagram { border: 1px solid #ddd; padding: 12px; margin: 18px 0; border-radius: 6px; background: #fff; }
+    .notes { font-size: 0.95rem; color: #333; margin-top: 6px; }
+    .export { margin-top: 12px; font-size: 0.9rem; }
+    footer { margin-top: 28px; font-size: 0.85rem; color: #666 }
+  </style>
+  <!-- Mermaid CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    // Inicializa Mermaid, mas sem startOnLoad para controle manual de render
+    mermaid.initialize({ startOnLoad: false, theme: 'default' });
+
+    // Função utilitária para normalizar o texto do diagrama (remove indentação comum)
+    function normalizeDiagramText(text){
+      // Remove tabs, converte CRLF para LF e remove indent comum
+      const lines = text.replace(/\r\n/g,'\n').split('\n');
+      // remove linhas vazias no inicio/fim
+      while(lines.length && lines[0].trim() === '') lines.shift();
+      while(lines.length && lines[lines.length-1].trim() === '') lines.pop();
+      // calc indentacao minima
+      let minIndent = Infinity;
+      for(const ln of lines){
+        if(ln.trim() === '') continue;
+        const m = ln.match(/^\s*/);
+        if(m){
+          minIndent = Math.min(minIndent, m[0].length);
+        }
+      }
+      if(!isFinite(minIndent)) minIndent = 0;
+      return lines.map(ln => ln.slice(minIndent)).join('\n');
+    }
+
+    // Renderiza manualmente todos os blocos .mermaid e captura erros
+    document.addEventListener('DOMContentLoaded', function(){
+      const blocks = document.querySelectorAll('div.mermaid');
+      blocks.forEach((blk, idx) => {
+        const raw = blk.textContent || blk.innerText || '';
+        const diagram = normalizeDiagramText(raw);
+
+        try{
+          // Tenta fazer o parse primeiro para detectar erros
+          mermaid.parse(diagram);
+          // Se parse ok, renderiza para SVG
+          const renderId = 'mermaid-svg-' + idx + '-' + Date.now();
+          mermaid.render(renderId, diagram, (svgCode) => {
+            // Substitui o bloco pelo SVG
+            const wrapper = document.createElement('div');
+            wrapper.innerHTML = svgCode;
+            blk.parentNode.replaceChild(wrapper, blk);
+          });
+        } catch(err){
+          // Em caso de erro de parse, mostra detalhe amigável na página
+          const errBox = document.createElement('div');
+          errBox.style.border = '1px solid #c00';
+          errBox.style.background = '#fee';
+          errBox.style.padding = '10px';
+          errBox.style.whiteSpace = 'pre-wrap';
+          errBox.innerHTML = '<strong>Mermaid parse error:</strong> ' + (err && err.str ? (err.str + '\n') : '') + (err && err.message ? err.message : err) + '\n\n--- Diagram source (normalized) ---\n' +
+            '<div style="background:#fff;padding:8px;border:1px solid #ddd;white-space:pre-wrap;margin-top:8px;">' +
+            escapeHtml(diagram) +
+            '</div>';
+          blk.parentNode.replaceChild(errBox, blk);
+          console.error('Mermaid parse error for block', idx, err);
+        }
+      });
+    });
+
+    function escapeHtml(unsafe) {
+      return unsafe
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Fluxogramas do Módulo Almoxarifado</h1>
+    <p>Conjunto de diagramas para documentar os fluxos principais do módulo Almoxarifado.</p>
+    <p class="notes">Abra esta página via servidor local (XAMPP): <strong>http://localhost/docs/almoxarifado_fluxos.html</strong></p>
+  </header>
+
+  <section class="diagram">
+    <h2>1) Visão geral do módulo Almoxarifado</h2>
+    <div class="mermaid">
+flowchart TD
+  U1[Usuário] --> O1[Abrir almoxarifado]
+  O1 --> P1{Tem permissão}
+  P1 -- NÃO --> X1[Acesso negado]
+  P1 -- SIM --> V1[Ver inventário]
+  V1 --> S1[Buscar itens]
+  V1 --> L1[Gerenciar locais]
+  V1 --> M1[Realizar movimentação]
+  V1 --> I1[Popular almoxarifado]
+  L1 --> R1[Solicitar local]
+  R1 --> A1{Aprovador é admin}
+  A1 -- SIM --> A2[Aprovar ou rejeitar]
+  A2 -- Aprovar --> V1
+  A2 -- Rejeitar --> N1[Notificar solicitante]
+  I1 --> C1[Validar CSV]
+  C1 --> C2{Erros CSV}
+  C2 -- SIM --> C3[Relatório de erros]
+  C2 -- NÃO --> C4[Importar itens]
+  M1 --> T1[Iniciar movimentação]
+  T1 --> T2[Registrar movimentação]
+  T2 --> T3[Gerar notificações]
+    </div>
+    <p class="notes">Descrição: overview das ações disponíveis no módulo e caminhos de decisão principais.</p>
+  </section>
+
+  <section class="diagram">
+    <h2>2) Solicitação e aprovação de Local</h2>
+    <div class="mermaid">
+flowchart TD
+  LQ1[Solicitar local] --> LQ2[Preencher formulário]
+  LQ2 --> LQ3[Enviar solicitação]
+  LQ3 --> LQ4[Notificar aprovador]
+  LQ4 --> LQ5{Aprovador abre solicitação}
+  LQ5 -- NÃO --> LQ4
+  LQ5 -- SIM --> LQ6[Revisar dados]
+  LQ6 --> LQ7{Decidir aprovar}
+  LQ7 -- SIM --> LQ8[Aprovar]
+  LQ8 --> LQ9[Notificar aprovado]
+  LQ7 -- NÃO --> LQ10[Rejeitar]
+  LQ10 --> LQ11[Notificar rejeitado]
+    </div>
+    <p class="notes">Arquivos relevantes: <code>local_request.php</code>, <code>local_approve.php</code>, <code>local_reject.php</code>, tabela <code>locais</code>.</p>
+  </section>
+
+  <section class="diagram">
+    <h2>3) Popular Almoxarifado via CSV</h2>
+    <div class="mermaid">
+flowchart TD
+  IC1[Abrir importador] --> IC2[Selecionar arquivo]
+  IC2 --> IC3[Enviar arquivo]
+  IC3 --> IC4[Validar cabeçalhos]
+  IC4 --> IC5{Formato válido}
+  IC5 -- NÃO --> IC6[Mostrar erros de formato]
+  IC5 -- SIM --> IC7[Validar linhas]
+  IC7 --> IC8{Erros por linha}
+  IC8 -- SIM --> IC9[Gerar relatório de erros]
+  IC9 --> IC10[Usuário corrige e reenvia]
+  IC8 -- NÃO --> IC11[Inserir ou atualizar itens]
+  IC11 --> IC12[Registrar histórico]
+  IC12 --> IC13[Exibir resumo]
+    </div>
+    <p class="notes">Arquivo de entrada: CSV. Script principal: <code>importar_novos_itens_csv.php</code>. Use transação ao inserir/atualizar para consistência.</p>
+  </section>
+
+  <section class="diagram">
+    <h2>4) Movimentação de itens no Almoxarifado</h2>
+    <div class="mermaid">
+flowchart TD
+  MV1[Iniciar movimentação] --> MV2[Selecionar itens]
+  MV2 --> MV3[Preencher detalhes]
+  MV3 --> MV4[Enviar solicitação]
+  MV4 --> MV5[Validar estoque]
+  MV5 --> MV6{Estoque ok}
+  MV6 -- NÃO --> MV7[Mostrar erro]
+  MV6 -- SIM --> MV8[Registrar movimentação pendente]
+  MV8 --> MV9[Notificar aprovadores]
+  MV9 --> MV10{Decisão do aprovador}
+  MV10 -- REJEITAR --> MV11[Marcar rejeitado]
+  MV10 -- ACEITAR --> MV12[Executar movimentação]
+  MV12 --> MV13[Registrar histórico e confirmar]
+  MV13 --> MV14[Notificar conclusão]
+    </div>
+    <p class="notes">Arquivos relevantes: <code>movimentacao_add.php</code>, <code>movimentacoes.php</code>. Regras críticas: validação de estoque e atualização consistente das quantidades por localidade.</p>
+  </section>
+
+  <section class="export">
+    <h3>Exportar/Compartilhar</h3>
+    <ul>
+  <li>Para gerar imagens: abra um dos diagramas em <a href="https://mermaid.live" target="_blank">mermaid.live</a>, cole o conteúdo Mermaid e use Export -> PNG/SVG.</li>
+      <li>Abra esta página via XAMPP para garantir que scripts CDN carreguem: <code>http://localhost/docs/almoxarifado_fluxos.html</code>.</li>
+      <li>Alternativa offline: instalar <code>@mermaid-js/mermaid-cli</code> e executar exportações via Node (npm install -g @mermaid-js/mermaid-cli).</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Gerado automaticamente. Para atualização: edite este arquivo em <code>docs/almoxarifado_fluxos.html</code>.</p>
+  </footer>
+</body>
+</html>

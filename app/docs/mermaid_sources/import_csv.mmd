@@ -1,0 +1,13 @@
+flowchart TD
+  IC1[Abrir importador] --> IC2[Selecionar arquivo]
+  IC2 --> IC3[Enviar arquivo]
+  IC3 --> IC4[Validar cabeçalhos]
+  IC4 --> IC5{Formato válido}
+  IC5 -- NÃO --> IC6[Mostrar erros de formato]
+  IC5 -- SIM --> IC7[Validar linhas]
+  IC7 --> IC8{Erros por linha}
+  IC8 -- SIM --> IC9[Gerar relatório de erros]
+  IC9 --> IC10[Usuário corrige e reenvia]
+  IC8 -- NÃO --> IC11[Inserir ou atualizar itens]
+  IC11 --> IC12[Registrar histórico]
+  IC12 --> IC13[Exibir resumo]

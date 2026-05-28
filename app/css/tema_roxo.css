@@ -1,0 +1,37 @@
+/* tema_roxo.css - Tema roxo */
+:root {
+    --cor-primaria: #8e44ad;
+    --cor-primaria-escura: #6c3483;
+    --cor-secundaria: #9b59b6;
+    --cor-secundaria-escura: #7d3c98;
+    --cor-destaque: #f39c12;
+    --cor-perigo: #e74c3c;
+    --cor-fundo: #f4f6f9;
+    --cor-texto: #333;
+    --cor-texto-claro: #fff;
+    --cor-borda: #e0e0e0;
+    --sombra: rgba(0,0,0,0.1);
+    --sombra-forte: rgba(0,0,0,0.15);
+    --cor-icones: #8e44ad; /* Ícones na cor primária do tema */
+    
+    /* Variáveis específicas do Almoxarifado - Tema Roxo */
+    --cor-destaque-transparente: rgba(230, 126, 34, 0.2);
+    --cor-destaque-transparente-light: rgba(230, 126, 34, 0.1);
+    --cor-destaque-transparente-border: rgba(230, 126, 34, 0.3);
+    --cor-destaque-forte: rgba(230, 126, 34, 0.9);
+    --cor-destaque-sombra: rgba(230, 126, 34, 0.3);
+    --cor-acento: #e67e22;
+    --cor-acento-hover: #f39c12;
+    --cor-acento-sombra: rgba(230, 126, 34, 0.3);
+    
+    /* Variáveis para background do Controle de Patrimônio - Tema Roxo */
+    --bg-patrimonio-claro: #f3e5f5;
+    --bg-patrimonio-medio: #e1bee7;
+    --bg-patrimonio-escuro: #ce93d8;
+    
+    /* Variáveis adicionais para temas */
+    --cor-secundaria-transparente: rgba(155, 89, 182, 0.2);
+    --cor-secundaria-light: rgba(155, 89, 182, 0.1);
+    --cor-secundaria-sombra: rgba(155, 89, 182, 0.3);
+    --cor-perigo-light: rgba(231, 76, 60, 0.1);
+}

@@ -1,0 +1,14 @@
+flowchart TD
+  MV1[Iniciar movimentação] --> MV2[Selecionar itens]
+  MV2 --> MV3[Preencher detalhes]
+  MV3 --> MV4[Enviar solicitação]
+  MV4 --> MV5[Validar estoque]
+  MV5 --> MV6{Estoque ok}
+  MV6 -- NÃO --> MV7[Mostrar erro]
+  MV6 -- SIM --> MV8[Registrar movimentação pendente]
+  MV8 --> MV9[Notificar aprovadores]
+  MV9 --> MV10{Decisão do aprovador}
+  MV10 -- REJEITAR --> MV11[Marcar rejeitado]
+  MV10 -- ACEITAR --> MV12[Executar movimentação]
+  MV12 --> MV13[Registrar histórico e confirmar]
+  MV13 --> MV14[Notificar conclusão]

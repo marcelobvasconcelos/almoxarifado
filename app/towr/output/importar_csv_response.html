@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Controle de Patrimônio</title>
+        <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" id="tema-css" href="css/tema_padrao.css">
+    <link rel="stylesheet" href="css/temas.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        .logo-title-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .header-logo {
+            max-height: 60px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+        .main-header {
+            background: radial-gradient(ellipse at center, var(--cor-primaria, #24375c) 1%, var(--cor-primaria-escura, #1B2D4F) 100%);
+            padding: 15px 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--cor-secundaria, #3498db);
+            position: relative;
+        }
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-secundaria, #3498db) 0px,
+                var(--cor-secundaria, #3498db) 20px,
+                var(--cor-destaque, #5dade2) 20px,
+                var(--cor-destaque, #5dade2) 40px
+            );
+            animation: inventario-stripe 2s linear infinite;
+        }
+        @keyframes inventario-stripe {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(40px); }
+        }
+        body.almoxarifado .main-header {
+            background: linear-gradient(135deg, var(--cor-primaria, #8e44ad) 0%, var(--cor-secundaria, #9b59b6) 100%);
+            border-bottom: 3px solid var(--cor-destaque, #e67e22);
+        }
+        body.almoxarifado .main-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-destaque, #e67e22) 0px,
+                var(--cor-destaque, #e67e22) 20px,
+                var(--cor-acento, #f39c12) 20px,
+                var(--cor-acento, #f39c12) 40px
+            );
+            animation: almoxarifado-stripe 2s linear infinite;
+        }
+        @keyframes almoxarifado-stripe {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(40px); }
+        }
+
+        .main-header h1 {
+            color: #ecf0f1;
+            font-size: 2.4rem;
+            font-weight: 600;
+            margin: 0;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        body.almoxarifado .main-header h1::after {
+            content: ' - ALMOXARIFADO';
+            color: var(--cor-acento, #f39c12);
+            font-size: 0.8em;
+            font-weight: 700;
+            background: var(--cor-destaque-transparente, rgba(230, 126, 34, 0.2));
+            padding: 4px 12px;
+            border-radius: 15px;
+            margin-left: 15px;
+            border: 1px solid var(--cor-destaque, #e67e22);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+        .main-header nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            padding: 12px 20px;
+            margin: 0 5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .main-header nav a:hover {
+            background-color: var(--cor-secundaria-transparente, rgba(52, 152, 219, 0.2));
+            color: var(--cor-secundaria, #3498db);
+            transform: translateY(-2px);
+        }
+        .main-header nav a.active {
+            background-color: var(--cor-secundaria, #3498db);
+            color: white;
+            box-shadow: 0 2px 8px var(--cor-secundaria-sombra, rgba(52, 152, 219, 0.3));
+        }
+        body.almoxarifado .main-header nav a:hover {
+            background-color: var(--cor-destaque-transparente, rgba(230, 126, 34, 0.2));
+            color: var(--cor-acento, #f39c12);
+        }
+        body.almoxarifado .main-header nav a.active {
+            background-color: var(--cor-destaque, #e67e22);
+            color: white;
+            box-shadow: 0 2px 8px var(--cor-destaque-sombra, rgba(230, 126, 34, 0.3));
+        }
+        .user-menu-button {
+            background: var(--cor-secundaria-light, rgba(52, 152, 219, 0.1));
+            border: 2px solid var(--cor-secundaria, #3498db);
+            color: #ecf0f1;
+            padding: 10px 18px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .user-menu-button:hover {
+            background: var(--cor-secundaria, #3498db);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--cor-secundaria-sombra, rgba(52, 152, 219, 0.3));
+        }
+        body.almoxarifado .user-menu-button {
+            background: var(--cor-destaque-transparente-light, rgba(230, 126, 34, 0.1));
+            border: 2px solid var(--cor-destaque, #e67e22);
+        }
+        body.almoxarifado .user-menu-button:hover {
+            background: var(--cor-destaque, #e67e22);
+            box-shadow: 0 4px 12px var(--cor-destaque-sombra, rgba(230, 126, 34, 0.3));
+        }
+        .notification-bell {
+            background: var(--cor-perigo-light, rgba(231, 76, 60, 0.1));
+            border: 2px solid var(--cor-perigo, #e74c3c);
+            color: var(--cor-perigo, #e74c3c);
+            padding: 12px;
+            border-radius: 50%;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .notification-bell:hover {
+            background: var(--cor-perigo, #e74c3c);
+            color: white;
+            transform: scale(1.1);
+        }
+        .notification-badge {
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            padding: 4px 8px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            min-width: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        .icone-tema {
+            color: var(--cor-icones, var(--cor-primaria));
+        }
+        .action-icon.delete-icon {
+            font-size: 1.2em;
+        }
+    </style>
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+    <header class="main-header">
+        <div class="logo-title-wrapper">
+            <img src="/logo_ufrpe-uast.png" alt="Logo UFRPE/UAST" class="header-logo">
+            <h1>Controle de Patrimônio</h1>
+        </div>
+        <nav>
+            <a href="/dashboard.php" >Dashboard</a>
+            <a href="/itens.php" >Itens</a>
+            <a href="/locais.php" >Locais</a>
+            <a href="/movimentacoes.php" >Movimentações</a>
+                            <a href="/usuarios.php" >Usuários</a>
+                <a href="/patrimonio_add.php" >Patrimônio</a>
+                <a href="/notificacoes_admin.php" >Gerenciar Notificações</a>
+                                        <a href="/almoxarifado/" >Almoxarifado</a>
+                                        <a href="/dev_docs.php" >Ferramentas Dev</a>
+                    </nav>
+        <div class="user-menu">
+            <a href="/notificacoes_usuario.php" class="notification-bell">
+                <i class="fas fa-bell"></i>
+                            </a>
+            <div class="user-menu-dropdown">
+                <button class="user-menu-button">Bem-vindo, Desenvolvedor <i class="fas fa-caret-down"></i></button>
+                <div class="user-menu-content">
+                    <a href="/usuario_perfil.php">Editar Perfil</a>
+                    <a href="/notificacoes_usuario.php">Minhas Notificações </a>
+                                            <a href="/configuracoes_pdf.php">Configurações PDF</a>
+                                        <!-- Link para selecionar tema -->
+                    <a href="#" id="seletor-tema">Selecionar Tema</a>
+                    <a href="/docs.php">Ajuda</a>
+                    <a href="/logout.php">Sair</a>
+                                    </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Modal para seleção de tema -->
+    <div id="modal-tema" class="modal">
+        <div class="modal-content">
+            <span class="close-button">&times;</span>
+            <h2>Selecionar Tema</h2>
+            <div class="temas-container">
+                <div class="tema-opcao" data-tema="padrao">
+                    <div class="tema-preview padrao"></div>
+                    <span>Padrão</span>
+                </div>
+                <div class="tema-opcao" data-tema="azul">
+                    <div class="tema-preview azul"></div>
+                    <span>Azul</span>
+                </div>
+                <div class="tema-opcao" data-tema="verde">
+                    <div class="tema-preview verde"></div>
+                    <span>Verde</span>
+                </div>
+                <div class="tema-opcao" data-tema="roxo">
+                    <div class="tema-preview roxo"></div>
+                    <span>Roxo</span>
+                </div>
+                <div class="tema-opcao" data-tema="altocontraste">
+                    <div class="tema-preview altocontraste"></div>
+                    <span>Alto Contraste</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <main>
+    
+    <!-- Inclui o JavaScript para os temas -->
+    <script src="js/temas.js"></script>
+<!-- Título da Página -->
+<h2>Importar Novos Itens via CSV</h2>
+
+    <div class="alert alert-success">
+        Importação realizada com sucesso! 2 itens foram cadastrados.    </div>
+
+<!-- Instruções -->
+<div class="alert alert-info">
+    <strong>Instruções:</strong>
+    <ol>
+        <li>Selecione o <strong>Local</strong> para os itens.</li>
+        <li>Selecione o <strong>Responsável</strong> pelos itens.</li>
+        <li>Faça o upload de um arquivo CSV contendo patrimônio e descrição dos itens a serem cadastrados.</li>
+        <li>Clique em "Importar Itens".</li>
+    </ol>
+    <p><strong>Formato do CSV:</strong> O arquivo deve conter colunas chamadas <code>"PATRIMÔNIO NOVO"</code>, <code>"PATRIMÔNIO ANTIGO"</code> e <code>DESCRIÇÃO</code>.</p>
+    <p>Exemplo de conteúdo do CSV:</p>
+    <pre>"PATRIMÔNIO NOVO","PATRIMÔNIO ANTIGO",DESCRIÇÃO
+123456,ABC123,Notebook Dell Inspiron
+789012,XYZ789,Monitor LCD 24 polegadas
+345678,DEF456,Teclado sem fio</pre>
+</div>
+
+<!-- Formulário de Importação -->
+<form action="/importar_novos_itens_csv.php" method="post" enctype="multipart/form-data">
+    <!-- Seleção do Local -->
+    <div>
+        <label for="local_id">Local</label>
+        <select name="local_id" id="local_id" required>
+            <option value="">Selecione um local</option>
+                            <option value="1" selected>
+                    Local Teste 01(LT)                </option>
+                    </select>
+    </div>
+
+    <!-- Campo de Busca para o Responsável -->
+    <div>
+        <label for="search_usuario_input">Responsável</label>
+        <input type="text" id="search_usuario_input" placeholder="Digite para buscar um responsável..." autocomplete="off" required>
+        <input type="hidden" name="responsavel_id" id="responsavel_id" value="21"> <!-- Campo oculto para guardar o ID do usuário selecionado -->
+        <div id="usuario_search_results" class="search-results"></div> <!-- Container para os resultados da busca de usuário -->
+    </div>
+
+    <!-- Upload do Arquivo CSV -->
+    <div>
+        <label for="csv_file">Arquivo CSV</label>
+        <input type="file" name="csv_file" id="csv_file" accept=".csv,text/csv" required>
+    </div>
+
+    <!-- Botão de Submissão -->
+    <div>
+        <input type="submit" value="Importar Itens">
+        <a href="itens.php" class="btn-custom">Cancelar</a>
+    </div>
+</form>
+
+<!-- Bloco de JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // --- LÓGICA PARA BUSCA DINÂMICA DE USUÁRIOS ---
+    const searchUsuarioInput = document.getElementById('search_usuario_input');
+    const usuarioSearchResults = document.getElementById('usuario_search_results');
+    const responsavelIdInput = document.getElementById('responsavel_id');
+    let debounceUserSearchTimeout; // Variável para controlar o debounce.
+
+    // Listener para o evento 'input' no campo de busca de usuário.
+    searchUsuarioInput.addEventListener('input', function() {
+        clearTimeout(debounceUserSearchTimeout);
+        const searchTerm = this.value;
+        usuarioSearchResults.innerHTML = ''; // Limpa resultados anteriores.
+        responsavelIdInput.value = ''; // Limpa o ID do responsável oculto.
+
+        // Não busca se o termo for muito curto.
+        if (searchTerm.length < 2) return;
+
+        // Debounce: Atraso de 300ms para evitar chamadas excessivas à API enquanto o usuário digita.
+        debounceUserSearchTimeout = setTimeout(() => {
+            fetch(`api/search_usuarios.php?term=${searchTerm}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length === 0) {
+                        usuarioSearchResults.innerHTML = '<div class="search-result-item">Nenhum usuário encontrado</div>';
+                        return;
+                    }
+                    // Cria um elemento `div` para cada usuário encontrado.
+                    data.forEach(user => {
+                        const div = document.createElement('div');
+                        div.textContent = user.nome;
+                        div.classList.add('search-result-item');
+                        // Adiciona um listener de clique para selecionar o usuário.
+                        div.addEventListener('click', function() {
+                            searchUsuarioInput.value = user.nome; // Preenche o campo de busca com o nome.
+                            responsavelIdInput.value = user.id; // Preenche o campo oculto com o ID.
+                            usuarioSearchResults.innerHTML = ''; // Limpa os resultados.
+                        });
+                        usuarioSearchResults.appendChild(div);
+                    });
+                })
+                .catch(error => console.error('Erro ao buscar usuários:', error));
+        }, 300);
+    });
+
+    // Se já houver um responsável selecionado, buscar o nome
+    if (responsavelIdInput.value) {
+        fetch(`api/search_usuarios.php?term=${encodeURIComponent(responsavelIdInput.value)}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.length > 0) {
+                    const usuario = data.find(u => u.id == responsavelIdInput.value);
+                    if (usuario) {
+                        searchUsuarioInput.value = usuario.nome;
+                    }
+                }
+            })
+            .catch(error => console.error('Erro ao buscar nome do responsável:', error));
+    }
+});
+</script>
+
+    </main>
+    
+    <script>
+    // Função para atualizar o badge do sino de notificações
+    function atualizarBadgeNotificacoes() {
+        fetch(window.location.origin + '/api/get_notificacoes_pendentes.php')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erro na rede ou no servidor.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const badge = document.querySelector('.notification-bell .notification-badge');
+                if (data.count > 0) {
+                    if (badge) {
+                        badge.textContent = data.count;
+                    } else {
+                        const bell = document.querySelector('.notification-bell');
+                        if (bell) {
+                            const span = document.createElement('span');
+                            span.className = 'notification-badge';
+                            span.textContent = data.count;
+                            bell.appendChild(span);
+                        }
+                    }
+                } else {
+                    if (badge) badge.remove();
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao buscar notificações:', error);
+            });
+    }
+
+    // Atualiza a cada 30 segundos
+    setInterval(atualizarBadgeNotificacoes, 30000);
+    // Atualiza ao carregar a página
+    document.addEventListener('DOMContentLoaded', atualizarBadgeNotificacoes);
+
+    // Expõe a função para ser chamada em outras partes do código
+    window.atualizarBadgeNotificacoes = atualizarBadgeNotificacoes;
+    
+    // Padronização de comportamento dos botões btn-custom
+    document.addEventListener('DOMContentLoaded', function() {
+        const customButtons = document.querySelectorAll('.btn-custom');
+        customButtons.forEach(function(button) {
+            // Garante que botões <a> também tenham o comportamento de botão
+            if (button.tagName === 'A') {
+                button.addEventListener('click', function(e) {
+                    // Adiciona efeito visual de clique
+                    this.classList.add('btn-clicked');
+                    setTimeout(() => {
+                        this.classList.remove('btn-clicked');
+                    }, 200);
+                });
+            }
+        });
+    });
+    </script>
+    
+    <!-- Inclui o JavaScript do Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+        main {
+            flex: 1;
+            padding: 20px;
+        }
+        body:not(.almoxarifado) {
+            background: linear-gradient(to bottom, var(--bg-patrimonio-claro, #e8f0fe) 0%, var(--bg-patrimonio-medio, #c8dafe) 50%, var(--bg-patrimonio-escuro, #a8caff) 100%);
+            min-height: 100vh;
+        }
+        footer {
+            background: radial-gradient(ellipse at center, var(--cor-primaria, #24375c) 1%, var(--cor-primaria-escura, #1B2D4F) 100%);
+            text-align: center;
+            padding: 25px 30px;
+            color: #ecf0f1;
+            border-top: 3px solid var(--cor-secundaria, #3498db);
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.15);
+            margin-top: auto;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-secundaria, #3498db) 0px,
+                var(--cor-secundaria, #3498db) 20px,
+                var(--cor-destaque, #5dade2) 20px,
+                var(--cor-destaque, #5dade2) 40px
+            );
+            animation: inventario-stripe 2s linear infinite;
+        }
+        body.almoxarifado footer {
+            background: linear-gradient(135deg, var(--cor-primaria, #8e44ad) 0%, var(--cor-secundaria, #9b59b6) 100%);
+            border-top: 3px solid var(--cor-destaque, #e67e22);
+        }
+        body.almoxarifado footer::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: repeating-linear-gradient(
+                90deg,
+                var(--cor-destaque, #e67e22) 0px,
+                var(--cor-destaque, #e67e22) 20px,
+                var(--cor-acento, #f39c12) 20px,
+                var(--cor-acento, #f39c12) 40px
+            );
+            animation: almoxarifado-stripe 2s linear infinite;
+        }
+        .footer-content-wrapper {
+            display: inline-flex;
+            align-items: center;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-logo {
+            max-height: 80px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+            transition: transform 0.3s ease;
+        }
+        .footer-logo:hover {
+            transform: scale(1.05);
+        }
+        .footer-info {
+            text-align: left;
+        }
+        .footer-info p {
+            margin: 5px 0;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .footer-info p:first-child {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--cor-secundaria, #3498db);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        body.almoxarifado .footer-info p:first-child {
+            color: var(--cor-acento, #f39c12);
+        }
+        body.almoxarifado .footer-info p:first-child::after {
+            content: ' | MÓDULO ALMOXARIFADO';
+            font-size: 0.85rem;
+            color: var(--cor-destaque, #e67e22);
+            background: var(--cor-destaque-transparente, rgba(230, 126, 34, 0.2));
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-left: 10px;
+            border: 1px solid var(--cor-destaque-transparente-border, rgba(230, 126, 34, 0.3));
+        }
+        .footer-info a {
+            color: var(--cor-secundaria, #3498db);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        .footer-info a:hover {
+            color: var(--cor-destaque, #5dade2);
+            text-shadow: 0 1px 4px var(--cor-secundaria-sombra, rgba(52, 152, 219, 0.3));
+        }
+        body.almoxarifado .footer-info a {
+            color: var(--cor-acento, #f39c12);
+        }
+        body.almoxarifado .footer-info a:hover {
+            color: var(--cor-acento-hover, #f1c40f);
+            text-shadow: 0 1px 4px var(--cor-acento-sombra, rgba(243, 156, 18, 0.3));
+        }
+        @media (max-width: 768px) {
+            .footer-content-wrapper {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .footer-info {
+                text-align: center;
+            }
+            .footer-logo {
+                max-height: 60px;
+            }
+        }
+    </style>
+    <footer>
+        <div class="footer-content-wrapper">
+            <img src="/logo-devops.png" alt="Logo Devops" class="footer-logo">
+            <div class="footer-info">
+                <p>&copy; 2025 Controle de Patrimônio - UFRPE/UAST</p>
+                <p>Sistema desenvolvido pela <a href="https://uast.ufrpe.br/sti" target="_blank">Seção de Tecnologia da Informação (STI-UAST)</a></p>
+                <p style="font-size: 0.85rem; color: #95a5a6; margin-top: 8px;">Versão 1.1 | Suporte: adm.ti.uast@ufrpe.br</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+flowchart TD
+  LQ1[Solicitar local] --> LQ2[Preencher formulário]
+  LQ2 --> LQ3[Enviar solicitação]
+  LQ3 --> LQ4[Notificar aprovador]
+  LQ4 --> LQ5{Aprovador abre solicitação}
+  LQ5 -- NÃO --> LQ4
+  LQ5 -- SIM --> LQ6[Revisar dados]
+  LQ6 --> LQ7{Decidir aprovar}
+  LQ7 -- SIM --> LQ8[Aprovar]
+  LQ8 --> LQ9[Notificar aprovado]
+  LQ7 -- NÃO --> LQ10[Rejeitar]
+  LQ10 --> LQ11[Notificar rejeitado]

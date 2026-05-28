@@ -1,0 +1,37 @@
+/* tema_padrao.css - Tema padrão */
+:root {
+    --cor-primaria: #124a80;
+    --cor-primaria-escura: #0e3a66;
+    --cor-secundaria: #28a745;
+    --cor-secundaria-escura: #9cb8a279;
+    --cor-destaque: #f39c12;
+    --cor-perigo: #e74c3c;
+    --cor-fundo: #f4f6f9;
+    --cor-texto: #333;
+    --cor-texto-claro: #fff;
+    --cor-borda: #e0e0e0;
+    --sombra: rgba(0,0,0,0.1);
+    --sombra-forte: rgba(0,0,0,0.15);
+    --cor-icones: #124a80; /* Ícones na cor primária do tema */
+    
+    /* Variáveis específicas do Almoxarifado */
+    --cor-destaque-transparente: rgba(243, 156, 18, 0.2);
+    --cor-destaque-transparente-light: rgba(243, 156, 18, 0.1);
+    --cor-destaque-transparente-border: rgba(243, 156, 18, 0.3);
+    --cor-destaque-forte: rgba(243, 156, 18, 0.9);
+    --cor-destaque-sombra: rgba(243, 156, 18, 0.3);
+    --cor-acento: #f39c12;
+    --cor-acento-hover: #f1c40f;
+    --cor-acento-sombra: rgba(243, 156, 18, 0.3);
+    
+    /* Variáveis para background do Controle de Patrimônio */
+    --bg-patrimonio-claro: #e8f0fe;
+    --bg-patrimonio-medio: #c8dafe;
+    --bg-patrimonio-escuro: #a8caff;
+    
+    /* Variáveis adicionais para temas */
+    --cor-secundaria-transparente: rgba(40, 167, 69, 0.2);
+    --cor-secundaria-light: rgba(40, 167, 69, 0.1);
+    --cor-secundaria-sombra: rgba(40, 167, 69, 0.3);
+    --cor-perigo-light: rgba(231, 76, 60, 0.1);
+}

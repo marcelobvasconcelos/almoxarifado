@@ -1,0 +1,21 @@
+flowchart TD
+  U1[Usuário] --> O1[Abrir almoxarifado]
+  O1 --> P1{Tem permissão}
+  P1 -- NÃO --> X1[Acesso negado]
+  P1 -- SIM --> V1[Ver inventário]
+  V1 --> S1[Buscar itens]
+  V1 --> L1[Gerenciar locais]
+  V1 --> M1[Realizar movimentação]
+  V1 --> I1[Popular almoxarifado]
+  L1 --> R1[Solicitar local]
+  R1 --> A1{Aprovador é admin}
+  A1 -- SIM --> A2[Aprovar ou rejeitar]
+  A2 -- Aprovar --> V1
+  A2 -- Rejeitar --> N1[Notificar solicitante]
+  I1 --> C1[Validar CSV]
+  C1 --> C2{Erros CSV}
+  C2 -- SIM --> C3[Relatório de erros]
+  C2 -- NÃO --> C4[Importar itens]
+  M1 --> T1[Iniciar movimentação]
+  T1 --> T2[Registrar movimentação]
+  T2 --> T3[Gerar notificações]

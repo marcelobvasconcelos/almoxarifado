@@ -1,0 +1,50 @@
+/* Estilos específicos para o módulo de empréstimo */
+
+body.emprestimo .main-header {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    border-bottom: 3px solid #1e5bb8;
+}
+
+body.emprestimo .main-header::before {
+    background: #1e5bb8;
+}
+
+.search-results {
+    position: absolute;
+    z-index: 1000;
+    background: white;
+    border: 1px solid #ddd;
+    max-height: 200px;
+    overflow-y: auto;
+    width: 100%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.search-result-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+}
+
+.search-result-item:hover {
+    background-color: #f0f0f0;
+}
+
+.emprestimo-menu {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.emprestimo-menu .btn {
+    flex: 1;
+    max-width: 250px;
+}
+
+.emprestimo-menu .btn.active {
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.25);
+    transform: translateY(-2px);
+}

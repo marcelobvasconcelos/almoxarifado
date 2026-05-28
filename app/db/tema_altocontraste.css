@@ -1,0 +1,212 @@
+/* tema_altocontraste.css - Tema de alto contraste */
+:root {
+    --cor-primaria: #000000;
+    --cor-primaria-escura: #000000;
+    --cor-secundaria: #ffff00;
+    --cor-secundaria-escura: #ffff00;
+    --cor-destaque: #ffffff;
+    --cor-perigo: #ff0000;
+    --cor-fundo: #000000;
+    --cor-texto: #ffffff;
+    --cor-texto-claro: #ffffff;
+    --cor-borda: #ffffff;
+    --sombra: rgba(255,255,255,0.1);
+    --sombra-forte: rgba(255,255,255,0.15);
+    --cor-icones: #ffff00; /* Ícones na cor secundária do tema */
+    
+    /* Variáveis específicas do Almoxarifado - Tema Alto Contraste */
+    --cor-destaque-transparente: rgba(255, 255, 0, 0.2);
+    --cor-destaque-transparente-light: rgba(255, 255, 0, 0.1);
+    --cor-destaque-transparente-border: rgba(255, 255, 0, 0.3);
+    --cor-destaque-forte: rgba(255, 255, 0, 0.9);
+    --cor-destaque-sombra: rgba(255, 255, 0, 0.3);
+    --cor-acento: #ffff00;
+    --cor-acento-hover: #ffffff;
+    --cor-acento-sombra: rgba(255, 255, 0, 0.3);
+    
+    /* Variáveis para background do Controle de Patrimônio - Tema Alto Contraste */
+    --bg-patrimonio-claro: #000000;
+    --bg-patrimonio-medio: #333333;
+    --bg-patrimonio-escuro: #666666;
+    
+    /* Variáveis adicionais para temas */
+    --cor-secundaria-transparente: rgba(255, 255, 0, 0.2);
+    --cor-secundaria-light: rgba(255, 255, 0, 0.1);
+    --cor-secundaria-sombra: rgba(255, 255, 0, 0.3);
+    --cor-perigo-light: rgba(255, 0, 0, 0.1);
+}
+
+/* Estilos específicos para o tema de alto contraste */
+body {
+    background: #000000;
+    color: #ffffff;
+}
+
+.main-header {
+    background: #000000;
+    color: #ffffff;
+    border-bottom: 2px solid #ffffff;
+}
+
+main {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.atividades-recentes {
+    background: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.atividades-recentes h3 {
+    color: #ffff00;
+    border-bottom: 2px solid #ffffff;
+}
+
+/* Estilos para tabelas no tema de alto contraste */
+table {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+th {
+    background-color: #333333;
+    color: #ffff00;
+    border: 1px solid #ffffff;
+}
+
+td {
+    border: 1px solid #ffffff;
+}
+
+/* Correção para linhas zebradas */
+table.table-striped tbody tr:nth-of-type(odd) {
+    background-color: #333333;
+}
+
+table.table-striped tbody tr:nth-of-type(even) {
+    background-color: #000000;
+}
+
+/* Correção para destaque ao passar o mouse */
+table.table-hover tbody tr:hover {
+    background-color: #444444;
+}
+
+footer {
+    background: #000000;
+    color: #ffffff;
+    border-top: 2px solid #ffffff;
+}
+
+.btn {
+    border: 2px solid #ffffff;
+}
+
+.btn-primary {
+    background-color: #000000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+.btn-primary:hover {
+    background-color: #333333;
+}
+
+.btn-success {
+    background-color: #000000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+.btn-success:hover {
+    background-color: #333333;
+}
+
+.btn-danger {
+    background-color: #000000;
+    color: #ff0000;
+    border: 2px solid #ff0000;
+}
+
+.btn-danger:hover {
+    background-color: #333333;
+}
+
+.btn-warning {
+    background-color: #000000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+.btn-warning:hover {
+    background-color: #333333;
+}
+
+.btn-custom {
+    background-color: #000000;
+    color: #ffff00;
+    border: 2px solid #ffff00;
+}
+
+.btn-custom:hover {
+    background-color: #333333;
+}
+
+.atalho-item {
+    background-color: #000000;
+    color: #ffff00;
+    border: 2px solid #ffffff;
+}
+
+.atalho-item:hover {
+    background-color: #333333;
+}
+
+.user-menu-content {
+    background-color: #000000;
+    border: 2px solid #ffffff;
+}
+
+.user-menu-content a {
+    color: #ffff00;
+    border-bottom: 1px solid #ffffff;
+}
+
+.user-menu-content a:hover {
+    background-color: #333333;
+}
+
+.modal-content {
+    background-color: #000000;
+    border: 2px solid #ffffff;
+}
+
+.close-button {
+    color: #ffffff;
+}
+
+.form-control {
+    background-color: #000000;
+    color: #ffffff;
+    border: 2px solid #ffffff;
+}
+
+.alert {
+    border: 2px solid #ffffff;
+}
+
+.alert-success {
+    background-color: #000000;
+    color: #00ff00;
+    border: 2px solid #00ff00;
+}
+
+.alert-danger {
+    background-color: #000000;
+    color: #ff0000;
+    border: 2px solid #ff0000;
+}

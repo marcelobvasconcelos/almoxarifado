@@ -1,0 +1,1 @@
+ALTER TABLE usuarios MODIFY COLUMN status ENUM('pendente', 'aprovado', 'rejeitado', 'excluido', 'aguardando_verificacao') NOT NULL DEFAULT 'pendente';

@@ -1,0 +1,22 @@
+# Instruções para Configuração do Banco de Dados
+
+Preparamos dois scripts SQL para facilitar a configuração do seu banco de dados:
+
+1. `script_completo_atualizado.sql`: Contém a estrutura completa do banco de dados com todas as tabelas e relacionamentos.
+2. `inserts_iniciais.sql`: Contém dados iniciais para perfis de usuário, usuários de exemplo, locais, categorias, materiais e itens.
+
+## Passos para configurar o banco de dados:
+
+1. **Crie o banco de dados**:
+   - Acesse seu cliente MySQL (como phpMyAdmin, MySQL Workbench ou linha de comando)
+   - Execute o comando: `CREATE DATABASE inventario_db;`
+
+2. **Importe o script de estrutura**:
+   - Selecione o banco de dados `inventario_db`
+   - Importe e execute o arquivo `script_completo_atualizado.sql`
+
+3. **Importe os dados iniciais (opcional)**:
+   - Com o banco de dados `inventario_db` selecionado
+   - Importe e execute o arquivo `inserts_iniciais.sql`
+
+Após executar esses scripts, seu banco de dados estará pronto para uso com todos os recursos do sistema de inventário.
